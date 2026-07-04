@@ -184,6 +184,136 @@
     border-radius: 20px; padding: 3px 12px;
     font-size: 12px; font-weight: 700; display: inline-block;
   }
+ /* جديييييد */
+    /* تظليل أخضر لأول 4 مراكز في جدول الترتيب (المتأهلين للمرحلة القادمة) */
+  .table-row.qualify { background: var(--teal-light); }
+  .table-row.qualify:hover { background: var(--teal-mid); }
+
+  /* الملاحظتين اللي بتظهر تحت الجدول لما يكون فيه تظليل أخضر */
+  .qualify-notes {
+    padding: 10px 16px 14px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .qualify-note {
+    font-size: 12px; color: var(--text-secondary);
+    display: flex; align-items: flex-start; gap: 6px; line-height: 1.5;
+  }
+  .qualify-dot {
+    width: 9px; height: 9px; min-width: 9px; border-radius: 50%;
+    background: var(--teal); margin-top: 3px;
+  }
+
+  /* ==================== مرحلة الإقصائيات (شكل الطريق إلى النهائي) ==================== */
+
+  /* الكارت الغامق اللي شايل الشكل كله */
+  .bracket-card {
+    background: linear-gradient(160deg, #0c2e27, #123b32 55%, #0c2e27);
+    border-radius: var(--radius-lg);
+    padding: 20px 8px 24px;
+    overflow: hidden;
+  }
+  .bracket-title {
+    text-align: center; color: #fff; font-weight: 800;
+    font-size: 17px; margin-bottom: 18px; letter-spacing: -0.3px;
+  }
+
+  /* الشبكة الأساسية: 3 أعمدة (ناحية أولى - العمود الأوسط للنهائي - ناحية ثانية)
+     كل صف بيتحط تلقائيًا (auto) حسب ترتيب الـ divs في الكود بتاع bracketView */
+  .bracket-grid {
+    display: grid;
+    grid-template-columns: 1fr 74px 1fr;
+    align-items: center;
+    row-gap: 0;
+  }
+
+  /* اللافتة الصغيرة (زي "ربع النهائي" و"نصف النهائي") */
+  .bg-round-label {
+    justify-self: center;
+    background: rgba(255,255,255,0.12);
+    color: #fff; font-size: 10.5px; font-weight: 700;
+    padding: 4px 10px; border-radius: 20px; margin-bottom: 8px;
+  }
+  .bg-label-row { display: flex; }
+  .bg-label-row.side-a { justify-content: flex-start; }
+  .bg-label-row.side-b { justify-content: flex-end; }
+
+  /* زوج المباراة (فريقين فوق بعض) + القوس الجانبي اللي بيوصلهم لبعض */
+  .bg-pair {
+    position: relative;
+    display: flex; flex-direction: column; gap: 22px;
+    padding: 2px 18px;
+  }
+  .side-a .bg-pair { padding-left: 18px; padding-right: 4px; }
+  .side-b .bg-pair { padding-right: 18px; padding-left: 4px; }
+
+  /* القوس نفسه (عن طريق حدود العنصر ::after) - جانبه الداخلي بس مفتوح
+     side-a: القوس على اليمين (ناحية المنتصف) / side-b: القوس على الشمال (ناحية المنتصف) */
+  .bg-pair::after {
+    content: '';
+    position: absolute;
+    top: 22px; bottom: 22px;
+    width: 14px;
+    border: 1.5px solid rgba(255,255,255,0.35);
+  }
+  .side-a .bg-pair::after { right: 0; border-left: none; }
+  .side-b .bg-pair::after { left: 0; border-right: none; }
+
+  /* دائرة الفريق/اللاعب + الاسم تحتها */
+  .bg-team {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .bg-avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 800; font-size: 16px;
+    border: 2px solid rgba(255,255,255,0.5);
+  }
+  .bg-team-name {
+    color: #fff; font-size: 11.5px; font-weight: 700; text-align: center;
+    max-width: 86px; line-height: 1.3;
+  }
+
+  /* خط رأسي قصير بيوصل زوج المباراة بمربع نصف النهائي (فوق وتحت) */
+  .bg-connector {
+    width: 2px; height: 22px;
+    background: rgba(255,255,255,0.35);
+    margin: 0 auto;
+  }
+  .side-a .bg-connector { margin-right: 7px; margin-left: 0; }
+  .side-b .bg-connector { margin-left: 7px; margin-right: 0; }
+
+  /* مربع "نصف النهائي" الفاضي (لسه معملوش مباريات) */
+  .bg-sf-box {
+    height: 58px; width: 58px; margin: 0 auto;
+    border: 1.5px dashed rgba(255,255,255,0.35);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* العمود الأوسط: كأس + لافتة "النهائي" + الخط الرأسي اللي بيوصلهم بأعلى وأسفل الكارت */
+  .bg-center {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px; position: relative; height: 100%;
+  }
+  .bg-center-line {
+    width: 2px; flex: 1; background: rgba(255,255,255,0.35); min-height: 26px;
+  }
+  .bg-trophy {
+    width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .bg-final-pill {
+    background: rgba(255,255,255,0.12); color: #fff;
+    font-size: 10.5px; font-weight: 800;
+    padding: 5px 12px; border-radius: 20px; white-space: nowrap;
+  }
+
+  /* أعمدة الناحيتين (يمين وشمال) بتتوسط محتواها دايمًا */
+  .bracket-grid > .side-a,
+  .bracket-grid > .side-b {
+    display: flex; flex-direction: column; align-items: center;
+  }
+
 </style>
 </head>
 <body>
@@ -232,10 +362,11 @@
     </div>
   </div>
 
-  <div id="tabs-wrap" class="tabs">
-    <button class="tab active" onclick="selectTab('standings',this)">ترتيب الفرق</button>
-    <button class="tab" onclick="selectTab('scorers',this)">الهدافين</button>
-  </div>
+<div id="tabs-wrap" class="tabs">
+  <button class="tab" onclick="selectTab('standings',this)">ترتيب الفرق</button>
+  <button class="tab" onclick="selectTab('scorers',this)">الهدافين</button>
+  <button class="tab active" onclick="selectTab('playoffs',this)">مرحلة الإقصائيات</button>
+</div>
 
   <div id="content-area"></div>
 </div>
@@ -244,7 +375,7 @@
 <script src="database.js"></script>
 
 <script>
-  let cur = 'football', curTab = 'standings';
+  let cur = 'football', curTab = 'playoffs';
 
   function rankCls(r) {
     return r === 1 ? 'r1' : r === 2 ? 'r2' : r === 3 ? 'r3' : 'rn';
@@ -255,10 +386,18 @@
     document.querySelectorAll('.sport-card').forEach(c => c.classList.remove('active'));
     el.classList.add('active');
     const tw = document.getElementById('tabs-wrap');
+    // الكورة عندها 3 تبويبات (ترتيب / هدافين / إقصائيات)
     if (s === 'football') {
       tw.innerHTML = `
         <button class="tab active" onclick="selectTab('standings',this)">ترتيب الفرق</button>
-        <button class="tab" onclick="selectTab('scorers',this)">الهدافين</button>`;
+        <button class="tab" onclick="selectTab('scorers',this)">الهدافين</button>
+        <button class="tab" onclick="selectTab('playoffs',this)">مرحلة الإقصائيات</button>`;
+    // الدومنه عندها تبويبين بس (ترتيب / إقصائيات) - مفيش هدافين
+    } else if (s === 'domino') {
+      tw.innerHTML = `
+        <button class="tab active" onclick="selectTab('standings',this)">ترتيب الفرق</button>
+        <button class="tab" onclick="selectTab('playoffs',this)">مرحلة الإقصائيات</button>`;
+    // الشطرنج والطايرة لسه زي ما هما، تبويب "ترتيب الفرق" بس
     } else {
       tw.innerHTML = `<button class="tab active" onclick="selectTab('standings',this)">ترتيب الفرق</button>`;
     }
@@ -273,7 +412,7 @@
   }
 
   // جدول ترتيب - كورة (مع تعادل)
-  function standingsTableFootball(rows) {
+    function standingsTableFootball(rows, highlightTop) {
     return `
       <div class="table-head" style="grid-template-columns:34px 1fr 32px 32px 32px 38px 44px">
         <span>#</span><span>الفريق</span>
@@ -284,7 +423,7 @@
         <span style="text-align:center">نقاط</span>
       </div>
       ${rows.map(t => `
-        <div class="table-row" style="grid-template-columns:34px 1fr 32px 32px 32px 38px 44px">
+        <div class="table-row ${highlightTop && t.rank <= 4 ? 'qualify' : ''}" style="grid-template-columns:34px 1fr 32px 32px 32px 38px 44px">
           <span class="rank-badge ${rankCls(t.rank)}">${t.rank}</span>
           <span class="name">${t.name}</span>
           <span class="num">${t.w}</span>
@@ -294,11 +433,12 @@
           <span class="pts">${t.pts}</span>
         </div>
       `).join('')}
+      ${highlightTop ? qualifyNotes('يتم تحديد المراكز عن طريق فارق الأهداف') : ''}
     `;
   }
 
   // جدول ترتيب - بدون تعادل (طايرة / دومنه)
-  function standingsTableNoDraws(rows, nameCol) {
+  function standingsTableNoDraws(rows, nameCol, highlightTop, note2) {
     return `
       <div class="table-head" style="grid-template-columns:34px 1fr 32px 32px 44px">
         <span>#</span><span>${nameCol}</span>
@@ -307,7 +447,7 @@
         <span style="text-align:center">نقاط</span>
       </div>
       ${rows.map(t => `
-        <div class="table-row" style="grid-template-columns:34px 1fr 32px 32px 44px">
+        <div class="table-row ${highlightTop && t.rank <= 4 ? 'qualify' : ''}" style="grid-template-columns:34px 1fr 32px 32px 44px">
           <span class="rank-badge ${rankCls(t.rank)}">${t.rank}</span>
           <span class="name">${t.name}</span>
           <span class="num">${t.w}</span>
@@ -315,8 +455,101 @@
           <span class="pts">${t.pts}</span>
         </div>
       `).join('')}
+      ${highlightTop ? qualifyNotes(note2) : ''}
     `;
   }
+     function qualifyNotes(note2) {
+    return `
+      <div class="qualify-notes">
+        <div class="qualify-note"><span class="qualify-dot"></span><span>الفرق الأربعة الأولى (باللون الأخضر) هي المتأهلة للمرحلة القادمة.</span></div>
+        <div class="qualify-note"><span class="qualify-dot"></span><span>${note2}</span></div>
+      </div>
+    `;
+  }
+    function teamColor(name) {
+    let hash = 0;
+    for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+    const hue = Math.abs(hash) % 360;
+    return `hsl(${hue}, 55%, 42%)`;
+  }
+   // كرت فريق/لاعب واحد (دائرة + اسم) داخل الإقصائيات
+  function bgTeam(name) {
+    return `
+      <div class="bg-team">
+        <div class="bg-avatar" style="background:${teamColor(name)}">${name.trim().charAt(0)}</div>
+        <div class="bg-team-name">${name}</div>
+      </div>
+    `;
+  }
+
+  // زوج مباراة (فريقين متقابلين) مع خط القوس الجانبي
+  function bgPair(match) {
+    return `<div class="bg-pair">${bgTeam(match.team1)}${bgTeam(match.team2)}</div>`;
+  }
+
+  // عرض مرحلة الإقصائيات على شكل "الطريق إلى النهائي" (بركت بصري زي صورة كأس العرب)
+  // playoffs: كائن فيه { round, sides: [ناحية1, ناحية2] } - كل ناحية فيها matches[0] و matches[1]
+  // title: العنوان اللي بيظهر أعلى الكارت
+  //
+  // الشكل عبارة عن جدول (grid) من 3 أعمدة (ناحية أولى | عمود النهائي | ناحية ثانية)
+  // وكل صف بيتحط تلقائيًا حسب ترتيبه هنا في الكود (مفيش أرقام صفوف متحددة يدويًا):
+  //   الصف 1: لافتة "ربع النهائي" لكل ناحية
+  //   الصف 2: أول مباراة في كل ناحية (matches[0]) + خط في العمود الأوسط
+  //   الصف 3: خط رأسي واصل بين المباراة ومربع نصف النهائي
+  //   الصف 4: مربع "نصف النهائي" الفاضي لكل ناحية + الكأس ولافتة "النهائي" في المنتصف
+  //   الصف 5: خط رأسي واصل بين مربع نصف النهائي والمباراة اللي تحت
+  //   الصف 6: تاني مباراة في كل ناحية (matches[1]) + خط في العمود الأوسط
+  function bracketView(playoffs, title) {
+    const [sideA, sideB] = playoffs.sides;
+    return `
+      <div class="bracket-card">
+        <div class="bracket-title">${title}</div>
+        <div class="bracket-grid">
+
+          <!-- الصف 1: لافتة "ربع النهائي" يمين وشمال -->
+          <div class="bg-label-row side-a"><span class="bg-round-label">ربع النهائي</span></div>
+          <div></div>
+          <div class="bg-label-row side-b"><span class="bg-round-label">ربع النهائي</span></div>
+
+          <!-- الصف 2: أول مباراة في كل ناحية -->
+          <div class="side-a">${bgPair(sideA.matches[0])}</div>
+          <div class="bg-center"><div class="bg-center-line"></div></div>
+          <div class="side-b">${bgPair(sideB.matches[0])}</div>
+
+          <!-- الصف 3: خط رأسي واصل نزولاً لمربع نصف النهائي -->
+          <div class="side-a"><div class="bg-connector"></div></div>
+          <div class="bg-center"><div class="bg-center-line"></div></div>
+          <div class="side-b"><div class="bg-connector"></div></div>
+
+          <!-- الصف 4: مربع نصف النهائي (فاضي) لكل ناحية + الكأس ولافتة النهائي في النص -->
+          <div class="side-a">
+            <span class="bg-round-label">نصف النهائي</span>
+            <div class="bg-sf-box"></div>
+          </div>
+          <div class="bg-center">
+            <div class="bg-trophy">🏆</div>
+            <div class="bg-final-pill">النهائي</div>
+          </div>
+          <div class="side-b">
+            <span class="bg-round-label">نصف النهائي</span>
+            <div class="bg-sf-box"></div>
+          </div>
+
+          <!-- الصف 5: خط رأسي واصل نزولاً للمباراة التانية -->
+          <div class="side-a"><div class="bg-connector"></div></div>
+          <div class="bg-center"><div class="bg-center-line"></div></div>
+          <div class="side-b"><div class="bg-connector"></div></div>
+
+          <!-- الصف 6: تاني مباراة في كل ناحية -->
+          <div class="side-a">${bgPair(sideA.matches[1])}</div>
+          <div class="bg-center"><div class="bg-center-line"></div></div>
+          <div class="side-b">${bgPair(sideB.matches[1])}</div>
+
+        </div>
+      </div>
+    `;
+  }
+
 
   // جدول ترتيب - شطرنج (مع تعادل)
   function standingsTableChess(rows) {
@@ -340,6 +573,7 @@
       `).join('')}
     `;
   }
+ 
 
   function render() {
     const area = document.getElementById('content-area');
@@ -351,14 +585,17 @@
           <div class="groups-wrap">
             <div class="section-card">
               <div class="group-label">${data.football.groupA.name}</div>
-              ${standingsTableFootball(data.football.groupA.standings)}
+              ${standingsTableFootball(data.football.groupA.standings, true)}
             </div>
             <div class="section-card">
               <div class="group-label">${data.football.groupB.name}</div>
-              ${standingsTableFootball(data.football.groupB.standings)}
+              ${standingsTableFootball(data.football.groupB.standings, true)}
             </div>
           </div>
         `;
+      } else if (curTab === 'playoffs') {
+        // تبويب مرحلة الإقصائيات - كورة
+        area.innerHTML = bracketView(data.football.playoffs, 'الطريق إلى النهائي');
       } else {
         area.innerHTML = `
           <div class="section-card">
@@ -395,15 +632,20 @@
 
     // ======= دومنه (بدون تعادل - مجموعتين) =======
     if (cur === 'domino') {
+      if (curTab === 'playoffs') {
+        // تبويب مرحلة الإقصائيات - دومنه
+        area.innerHTML = bracketView(data.domino.playoffs, 'الطريق إلى النهائي');
+        return;
+      }
       area.innerHTML = `
         <div class="groups-wrap">
           <div class="section-card">
             <div class="group-label">${data.domino.groupA.name}</div>
-            ${standingsTableNoDraws(data.domino.groupA.standings, 'الفريق')}
+            ${standingsTableNoDraws(data.domino.groupA.standings, 'الفريق', true, 'يتم تحديد المراكز عن طريق المواجهات المباشرة')}
           </div>
           <div class="section-card">
             <div class="group-label">${data.domino.groupB.name}</div>
-            ${standingsTableNoDraws(data.domino.groupB.standings, 'الفريق')}
+            ${standingsTableNoDraws(data.domino.groupB.standings, 'الفريق', true, 'يتم تحديد المراكز عن طريق المواجهات المباشرة')}
           </div>
         </div>
       `;
