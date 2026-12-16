@@ -324,17 +324,7 @@
     display: flex; flex-direction: column; align-items: center;
   }
 
-   #installBar{display:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:9999;width:calc(100% - 32px);max-width:448px;background:#1D9E75;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,.2);font-family:inherit;direction:rtl;align-items:center;gap:10px}
-  #installBar.show{display:flex}
-  #installBar span{flex:1;font-size:15px;font-weight:700}
-  #installBar button{border:0;border-radius:10px;padding:9px 16px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
-  #installGo{background:#fff;color:#085041}
-  #installX{background:transparent;color:#fff;font-size:20px;padding:4px 8px!important}
-  #iosHelp{display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.5);align-items:center;justify-content:center;padding:20px;direction:rtl}
-  #iosHelp.show{display:flex}
-  #iosHelp div{background:#fff;color:#1a1a2e;border-radius:16px;padding:22px;max-width:360px;line-height:2;font-size:16px}
-  #iosHelp button{margin-top:10px;width:100%;background:#1D9E75;color:#fff;border:0;border-radius:10px;padding:11px;font-size:16px;font-weight:700;font-family:inherit}
-
+ 
 </style>
 </head>
 
@@ -343,23 +333,6 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 
-(function(){
-  var ua=navigator.userAgent, isIOS=/iphone|ipad|ipod/i.test(ua);
-  var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-  var bar=document.getElementById('installBar'), deferred=null, hidden=false;
-  try{hidden=sessionStorage.getItem('installHidden')==='1'}catch(e){}
-  if(standalone||hidden) return;
-  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;bar.classList.add('show')});
-  window.addEventListener('appinstalled',function(){bar.classList.remove('show')});
-  if(isIOS) bar.classList.add('show');
-  document.getElementById('installGo').onclick=async function(){
-    if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;bar.classList.remove('show')}
-    else if(isIOS){document.getElementById('iosHelp').classList.add('show')}
-  };
-  document.getElementById('iosOk').onclick=function(){document.getElementById('iosHelp').classList.remove('show')};
-  document.getElementById('installX').onclick=function(){bar.classList.remove('show');try{sessionStorage.setItem('installHidden','1')}catch(e){}};
-})();
-  
 </script>
 <body>
 <div class="container">
@@ -369,8 +342,6 @@ if ('serviceWorker' in navigator) {
     <div class="logo-pill1"><img  src="./212.png" alt=""></div>
     <div class="logo-pill"><img src="./123.png" alt=""></div>
   </div>
- <div id="installBar"><span>📲 حمّل التطبيق على موبايلك</span><button id="installGo">تثبيت</button><button id="installX" aria-label="إغلاق">✕</button></div>
-<div id="iosHelp"><div><b>التثبيت على الآيفون:</b><br>1) اضغط زر المشاركة ⬆️ في Safari<br>2) اختار "إضافة إلى الشاشة الرئيسية"<button id="iosOk">تمام</button></div></div>
 
   <div class="page-header">
     <div class="page-title">الترتيب</div>
@@ -709,5 +680,40 @@ if ('serviceWorker' in navigator) {
   });
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+
+ <!-- ===== زر تثبيت التطبيق: الصقه قبل </body> مباشرة ===== -->
+<style>
+  #installBar{display:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:9999;width:calc(100% - 32px);max-width:448px;background:#1D9E75;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,.2);font-family:inherit;direction:rtl;align-items:center;gap:10px}
+  #installBar.show{display:flex}
+  #installBar span{flex:1;font-size:15px;font-weight:700}
+  #installBar button{border:0;border-radius:10px;padding:9px 16px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+  #installGo{background:#fff;color:#085041}
+  #installX{background:transparent;color:#fff;font-size:20px;padding:4px 8px!important}
+  #iosHelp{display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.5);align-items:center;justify-content:center;padding:20px;direction:rtl}
+  #iosHelp.show{display:flex}
+  #iosHelp div{background:#fff;color:#1a1a2e;border-radius:16px;padding:22px;max-width:360px;line-height:2;font-size:16px}
+  #iosHelp button{margin-top:10px;width:100%;background:#1D9E75;color:#fff;border:0;border-radius:10px;padding:11px;font-size:16px;font-weight:700;font-family:inherit}
+</style>
+<div id="installBar"><span>📲 حمّل التطبيق على موبايلك</span><button id="installGo">تثبيت</button><button id="installX" aria-label="إغلاق">✕</button></div>
+<div id="iosHelp"><div><b>التثبيت على الآيفون:</b><br>1) اضغط زر المشاركة ⬆️ في Safari<br>2) اختار "إضافة إلى الشاشة الرئيسية"<button id="iosOk">تمام</button></div></div>
+<script>
+(function(){
+  var ua=navigator.userAgent, isIOS=/iphone|ipad|ipod/i.test(ua);
+  var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  var bar=document.getElementById('installBar'), deferred=null, hidden=false;
+  try{hidden=sessionStorage.getItem('installHidden')==='1'}catch(e){}
+  if(standalone||hidden) return;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;bar.classList.add('show')});
+  window.addEventListener('appinstalled',function(){bar.classList.remove('show')});
+  if(isIOS) bar.classList.add('show');
+  document.getElementById('installGo').onclick=async function(){
+    if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;bar.classList.remove('show')}
+    else if(isIOS){document.getElementById('iosHelp').classList.add('show')}
+  };
+  document.getElementById('iosOk').onclick=function(){document.getElementById('iosHelp').classList.remove('show')};
+  document.getElementById('installX').onclick=function(){bar.classList.remove('show');try{sessionStorage.setItem('installHidden','1')}catch(e){}};
+})();
+</script>
+
 </body>
 </html>
