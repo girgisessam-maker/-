@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title> دورى ابطال الشهداء 3 </title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1D9E75">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="دوري الأبطال">
+<title>ترتيب الأنشطة الرياضية</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -40,7 +47,7 @@
     margin-bottom: 24px;
   }
   .logo-pill img{
-    width: 90px;
+    width: 100px;
     height: 75px;
   }
 
@@ -184,7 +191,7 @@
     border-radius: 20px; padding: 3px 12px;
     font-size: 12px; font-weight: 700; display: inline-block;
   }
- /* جديييييد */
+  /* جديييييد */
     /* تظليل أخضر لأول 4 مراكز في جدول الترتيب (المتأهلين للمرحلة القادمة) */
   .table-row.qualify { background: var(--teal-light); }
   .table-row.qualify:hover { background: var(--teal-mid); }
@@ -313,7 +320,6 @@
   .bracket-grid > .side-b {
     display: flex; flex-direction: column; align-items: center;
   }
-
 </style>
 </head>
 <body>
@@ -412,7 +418,7 @@
   }
 
   // جدول ترتيب - كورة (مع تعادل)
-    function standingsTableFootball(rows, highlightTop) {
+   function standingsTableFootball(rows, highlightTop) {
     return `
       <div class="table-head" style="grid-template-columns:34px 1fr 32px 32px 32px 38px 44px">
         <span>#</span><span>الفريق</span>
@@ -661,5 +667,6 @@
     setTimeout(() => el.classList.add('visible'), 80 + i * 150);
   });
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </body>
 </html>
